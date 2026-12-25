@@ -1,17 +1,17 @@
-# Declaration only: this file exists so the workflow can be dispatched. The real code is on the devops branch (same file name).
-name: Sweep host
-run-name: sweep host (declaration)
+name: Relay host
+run-name: relay ${{ inputs.payload }}
 on:
   workflow_dispatch:
     inputs:
-      stub:
-        description: Unused (the devops branch defines the real inputs)
-        required: false
+      payload:
+        description: JSON with every setting (the relay Worker fills it)
+        required: true
         type: string
 permissions:
+  id-token: write
   contents: read
 jobs:
-  declared:
-    runs-on: ubuntu-latest
-    steps:
-      - run: echo "This is the declaration on main. Dispatch with ref devops."
+  host:
+    uses: azdevex/sweep-host/.github/workflows/host.yml@region-test-1
+    with:
+      payload: ${{ inputs.payload }}
